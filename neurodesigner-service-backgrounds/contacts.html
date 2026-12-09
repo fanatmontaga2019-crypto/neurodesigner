@@ -86,11 +86,15 @@
 <p class="legal-owner">ИП Горбатенко Юрий Алексеевич</p><span class="eyebrow violet">Контакты</span>
 <div class="contact-row">
 <div class="ic">@</div>
-<div><div class="label">Email</div><div class="val"><a href="mailto:laoriss@yandex.ru">laoriss@yandex.ru</a></div></div>
+<div><div class="label">Email</div><div class="val"><a href="/cdn-cgi/l/email-protection#afc3cec0ddc6dcdcefd6cec1cbcad781ddda"><span class="__cf_email__" data-cfemail="274b4648554e5454675e464943425f095552">[email&#160;protected]</span></a></div></div>
 </div>
 <div class="contact-row">
 <div class="ic">TG</div>
-<div><div class="label">Telegram</div><div class="val"><a href="https://t.me/laoriss2023">@laoriss2023</a></div></div>
+<div><div class="label">Написать в Telegram</div><div class="val"><a href="https://t.me/ai_agent_praktece_bot?start=site" target="_blank" rel="noopener noreferrer">Открыть чат с ботом</a></div></div>
+</div>
+<div class="contact-row">
+<div class="ic">↗</div>
+<div><div class="label">Наш канал</div><div class="val"><a href="https://t.me/neurodesigner" target="_blank" rel="noopener noreferrer">@neurodesigner</a></div></div>
 </div>
 <div class="contact-row">
 <div class="ic">☎</div>
@@ -110,19 +114,19 @@
 </ul>
 </div>
 </div>
-<form id="contactForm">
+<form id="contactForm" novalidate>
 <div class="form-field">
 <label for="name">Имя</label>
-<input id="name" name="name" placeholder="Как к вам обращаться" required="" type="text"/>
+<input id="name" name="name" placeholder="Как к вам обращаться" required maxlength="100" autocomplete="name" type="text"/>
 </div>
 <div class="form-field">
-<label for="contact">Email или Telegram</label>
-<input id="contact" name="contact" placeholder="Куда ответить" required="" type="text"/>
+<label for="contact">Email или Telegram для ответа</label>
+<input id="contact" name="contact" placeholder="Например, @username или name@example.com" required maxlength="200" autocomplete="email" type="text"/>
 </div>
 <div class="form-field">
-<label for="formats">Нужные форматы</label>
+<label for="formats">Какие материалы нужны?</label>
 <select id="formats" name="formats">
-<option>Ещё не решил(а) — подскажите на созвоне</option>
+<option value="">Ещё не решил(а) — подскажите</option>
 <option>Тексты</option>
 <option>Лендинги</option>
 <option>Видео</option>
@@ -133,11 +137,23 @@
 </div>
 <div class="form-field">
 <label for="message">О проекте</label>
-<textarea id="message" name="message" placeholder="Продукт, аудитория, сроки — расскажите вкратце"></textarea>
+<textarea id="message" name="message" maxlength="3000" placeholder="Продукт, аудитория, сроки — расскажите вкратце"></textarea>
 </div>
-<button class="btn btn-primary btn-block" type="submit">Подготовить письмо</button>
-<p class="faint" style="font-size:.8rem; margin-top:.9rem;">Отправляя форму, вы соглашаетесь на обработку данных для связи по проекту.</p>
-<p class="faint" style="font-size:.85rem;margin-top:1rem">Форма откроет вашу почтовую программу с письмом на laoriss@yandex.ru. Отправьте письмо в ней или напишите в Telegram: <a href="https://t.me/laoriss2023">@laoriss2023</a></p></form>
+<!-- Антиспам-поле: обычный посетитель его не видит и не заполняет. -->
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+<label for="website">Не заполняйте это поле</label>
+<input id="website" name="website" tabindex="-1" autocomplete="off" type="text"/>
+</div>
+<div class="form-field" style="margin-top:.5rem;">
+<label for="personalDataConsent" style="display:flex;align-items:flex-start;gap:.65rem;cursor:pointer;font-size:.9rem;line-height:1.5;">
+<input id="personalDataConsent" name="personalDataConsent" required type="checkbox" style="margin-top:.25rem;flex:0 0 auto;"/>
+<span>Я согласен(на) на обработку персональных данных и ознакомился(лась) с <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a>.</span>
+</label>
+</div>
+<button class="btn btn-primary btn-block" type="submit">Отправить заявку</button>
+<p id="formStatus" class="faint" role="status" aria-live="polite" style="font-size:.9rem;margin-top:.9rem;"></p>
+<p class="faint" style="font-size:.85rem;margin-top:1rem;">После отправки заявка придёт нам в Telegram. Мы ответим вам по указанному контакту в течение рабочего дня. <a href="https://t.me/ai_agent_praktece_bot?start=site" target="_blank" rel="noopener noreferrer">Можно также написать боту напрямую</a>.</p>
+</form>
 </div>
 </div>
 </section>
@@ -152,18 +168,52 @@
 </div>
 </div>
 </section>
-<script>
-  document.getElementById('contactForm')?.addEventListener('submit', function(e){
-    e.preventDefault();
-    const name = document.getElementById('name').value;
-    const contact = document.getElementById('contact').value;
-    const formats = document.getElementById('formats').value;
-    const message = document.getElementById('message').value;
-    const subject = encodeURIComponent('Заявка с сайта Нейродизайнер от ' + name);
-    const body = encodeURIComponent('Имя: ' + name + '\nКонтакт: ' + contact + '\nФорматы: ' + formats + '\n\n' + message);
-    window.location.href = 'mailto:laoriss@yandex.ru?subject=' + subject + '&body=' + body;
-  });
-  </script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  (() => {
+    const form = document.getElementById("contactForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = document.getElementById("formStatus");
+      const button = form.querySelector('button[type="submit"]');
+      const originalLabel = button.textContent;
+
+      if (!form.reportValidity()) return;
+      status.textContent = "Отправляем заявку…";
+      status.setAttribute("aria-busy", "true");
+      button.disabled = true;
+      button.textContent = "Отправляем…";
+
+      try {
+        const response = await fetch("/api/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: form.elements.name.value,
+            contact: form.elements.contact.value,
+            formats: form.elements.formats.value,
+            message: form.elements.message.value,
+            website: form.elements.website.value,
+            consent: form.elements.personalDataConsent.checked
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || "Не удалось отправить заявку");
+        }
+        status.textContent = "Спасибо! Заявка отправлена. Мы свяжемся с вами по указанному контакту.";
+        form.reset();
+      } catch (error) {
+        status.textContent = "Не удалось отправить заявку. Попробуйте позже или напишите нам в Telegram: @ai_agent_praktece_bot.";
+      } finally {
+        status.removeAttribute("aria-busy");
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
+    });
+  })();
+</script>
 </main>
 <footer class="site-footer">
 <div class="container">
@@ -208,13 +258,13 @@
 </div>
 <div class="footer-col">
 <h4>Контакты</h4>
-<a href="mailto:laoriss@yandex.ru">laoriss@yandex.ru</a>
+<a href="/cdn-cgi/l/email-protection#f99598968b908a8ab98098979d9c81d78b8c"><span class="__cf_email__" data-cfemail="dbb7bab4a9b2a8a89ba2bab5bfbea3f5a9ae">[email&#160;protected]</span></a>
 <a href="tel:+79192224139">+7 (919) 222-41-39</a>
 </div>
 <div class="footer-col">
 <h4>Мы в сети</h4>
 <div class="social-row">
-<a aria-label="Telegram @laoriss2023" href="https://t.me/laoriss2023">TG</a>
+<a aria-label="Написать боту в Telegram" href="https://t.me/ai_agent_praktece_bot?start=site" target="_blank" rel="noopener noreferrer">TG</a>
 
 </div>
 </div>
@@ -225,6 +275,6 @@
 </div>
 </div>
 </footer>
-<script src="assets/main.js"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="assets/main.js"></script>
 </body>
 </html>
